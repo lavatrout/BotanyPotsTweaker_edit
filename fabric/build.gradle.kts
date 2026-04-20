@@ -39,34 +39,34 @@ loom {
     }
 }
 
-tasks.create<TaskPublishCurseForge>("publishCurseForge") {
-    apiToken = GMUtils.locateProperty(project, "curseforgeApiToken")
+// tasks.create<TaskPublishCurseForge>("publishCurseForge") {
+//     apiToken = GMUtils.locateProperty(project, "curseforgeApiToken")
 
-    val mainFile = upload(Properties.CURSE_PROJECT_ID, file("${project.buildDir}/libs/${base.archivesName.get()}-$version.jar"))
-    mainFile.changelogType = "markdown"
-    mainFile.changelog = GMUtils.smallChangelog(project, Properties.GIT_REPO)
-    mainFile.releaseType = CFG_Constants.RELEASE_TYPE_RELEASE
-    mainFile.addJavaVersion("Java ${Versions.JAVA}")
-    mainFile.addGameVersion(Versions.MINECRAFT)
-    mainFile.addRequirement("crafttweaker")
-    mainFile.addRequirement("botany-pots")
-    mainFile.addRequirement("bookshelf")
-    doLast {
-        project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE}/files/${mainFile.curseFileId}")
-    }
-}
+//     val mainFile = upload(Properties.CURSE_PROJECT_ID, file("${project.buildDir}/libs/${base.archivesName.get()}-$version.jar"))
+//     mainFile.changelogType = "markdown"
+//     mainFile.changelog = GMUtils.smallChangelog(project, Properties.GIT_REPO)
+//     mainFile.releaseType = CFG_Constants.RELEASE_TYPE_RELEASE
+//     mainFile.addJavaVersion("Java ${Versions.JAVA}")
+//     mainFile.addGameVersion(Versions.MINECRAFT)
+//     mainFile.addRequirement("crafttweaker")
+//     mainFile.addRequirement("botany-pots")
+//     mainFile.addRequirement("bookshelf")
+//     doLast {
+//         project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE}/files/${mainFile.curseFileId}")
+//     }
+// }
 
-modrinth {
-    token.set(GMUtils.locateProperty(project, "modrinth_token"))
-    projectId.set(Properties.MODRINTH_PROJECT_ID)
-    changelog.set(GMUtils.smallChangelog(project, Properties.GIT_REPO))
-    versionName.set("Fabric-${Versions.MINECRAFT}-$version")
-    versionType.set("release")
-    loaders.add("fabric")
-    uploadFile.set(tasks.remapJar.get())
-    dependencies {
-        required.project("crafttweaker")
-        required.project("botany-pots")
-        required.project("bookshelf-lib")
-    }
-}
+// modrinth {
+//     token.set(GMUtils.locateProperty(project, "modrinth_token"))
+//     projectId.set(Properties.MODRINTH_PROJECT_ID)
+//     changelog.set(GMUtils.smallChangelog(project, Properties.GIT_REPO))
+//     versionName.set("Fabric-${Versions.MINECRAFT}-$version")
+//     versionType.set("release")
+//     loaders.add("fabric")
+//     uploadFile.set(tasks.remapJar.get())
+//     dependencies {
+//         required.project("crafttweaker")
+//         required.project("botany-pots")
+//         required.project("bookshelf-lib")
+//     }
+// }

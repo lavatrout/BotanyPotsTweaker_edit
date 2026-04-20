@@ -138,7 +138,7 @@ public class CropManager implements IRecipeManager<Crop> {
     }
     
     @Override
-    public List<Crop> getRecipesByOutput(IIngredient output) {
+    public List<Crop> getRecipesByOutput(IItemStack output) {
         
         return getRecipeList().getRecipes().values()
                 .stream()

@@ -79,7 +79,13 @@ class DefaultPlugin : Plugin<Project> {
     private fun applyJavaPlugin(project: Project) {
         project.plugins.apply(JavaLibraryPlugin::class.java)
 
-        with(project.extensions.getByType(JavaPluginExtension::class.java)) {
+        val javaExt = project.extensions.findByType(JavaPluginExtension::class.java)
+        if (javaExt == null) {
+            project.logger.warn("JavaPluginExtension not found for project '${project.name}'; skipping Java configuration")
+            return
+        }
+
+        with(javaExt) {
             toolchain.languageVersion.set(JavaLanguageVersion.of(JavaVersion.VERSION_17.majorVersion))
             withSourcesJar()
             withJavadocJar()
